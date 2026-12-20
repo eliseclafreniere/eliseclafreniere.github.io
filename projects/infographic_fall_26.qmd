@@ -1,0 +1,20 @@
+---
+title: "Kelp Forest Interactions Infographic"
+description: "An infographic exploring urchins, giant kelp, and California sheephead biomass in the Santa Barbara Channel." 
+author: "Elise LaFreniere" 
+date: "2026-12-30"
+format: html
+---
+
+## Background
+
+## The Data
+
+## The Infographic 
+
+### Cleaning the data and creating the figures
+
+## The Visualizations 
+
+### Working with Affinity 
+
