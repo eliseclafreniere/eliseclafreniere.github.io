@@ -102,6 +102,48 @@
     "href": "projects/infographic_fall_26.html",
     "title": "Kelp Forest Interactions Infographic",
     "section": "",
+    "text": "── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.2.0\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ ggplot2   4.0.2     ✔ tibble    3.3.1\n✔ lubridate 1.9.5     ✔ tidyr     1.3.2\n✔ purrr     1.2.1     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nAttaching package: 'janitor'\n\n\nThe following objects are masked from 'package:stats':\n\n    chisq.test, fisher.test\n\n\nhere() starts at /Users/eliselafreniere/Desktop/ENVS/Website/eliseclafreniere.github.io"
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#the-data",
+    "href": "projects/infographic_fall_26.html#the-data",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "The Data",
+    "text": "The Data\nThis data comes from the Santa Barbara Coastal Long Term Ecological Reserach, specifically from a study exploring the biomass of multitude of species found in kelp forests in the Santa Barbara Channel. This data has been ongoing since 2000 and looks at 11 different sites."
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#the-infographic",
+    "href": "projects/infographic_fall_26.html#the-infographic",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "The Infographic",
+    "text": "The Infographic"
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#the-visualizations",
+    "href": "projects/infographic_fall_26.html#the-visualizations",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "The Visualizations",
+    "text": "The Visualizations\n\nTimeseries\n\n\nBiomass Scatter Plots\n\n\nIcons\n\n\nThe Map\n\n\nAdditional Features"
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#data-citation",
+    "href": "projects/infographic_fall_26.html#data-citation",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "Data Citation",
+    "text": "Data Citation"
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#background",
+    "href": "projects/infographic_fall_26.html#background",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "Background",
     "text": "Background"
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#visualizations",
+    "href": "projects/infographic_fall_26.html#visualizations",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "Visualizations",
+    "text": "Visualizations\n\nTimeseries\n\nCleaning the data\nThis data set explored 225 taxa of algae, invertebrates, and fish across 26 years and 11 different sites. Due to this a large part of my data cleaning process was filtering the data for only the desired species and mutating it to calculate the mean dry biomass (g/m2) for each species in a site in a given year.\n\n\nView code\n# creating new object, biomass_clean\nbiomass_clean &lt;- biomass |&gt; \n  # cleaning names\n  clean_names() |&gt;  \n  # filtering for desired species \n  filter(common_name %in% c(\"California Sheephead\", \n                            \"Red Urchin\", \n                            \"Purple Urchin\", \n                            \"Giant Kelp\")) |&gt; \n  # renaming date\n  rename(original_date = date) |&gt;  \n  # using mutate and lubridate to convert original_date \n  # into new date column that can be used to create time series\n  mutate(\n    date = ymd(original_date),\n    year = floor_date(date, unit = \"year\")) |&gt;\n  # dropping na values to use summarize\n  drop_na(dry_gm2) |&gt; \n  # grouping data by year species, and site\n  group_by(year,\n           common_name,\n           site) |&gt; \n  # using summarize to get the mean dry biomass\n  # having one mean for each site for each year\n  summarize(mean_dry_gm2 = mean(dry_gm2)) |&gt; \n  # ungrouping data \n  ungroup() |&gt; \n  # arranging by common_name, year, and site \n  arrange(common_name, year, site)\n\n\n\n\nCreating the figure\n\n\nView code\n# base layer: ggplot\n  ggplot(data = biomass_clean,\n       # year on x axis, mean dry biomass on y\n       # coloring by species name\n       mapping = aes(x = year,\n                     y = mean_dry_gm2,\n                     color = common_name)) + \n  # second layer: geom_point\n  geom_line(aes(group = site),\n            linewidth = 0.5,\n            alpha = 0.5) + \n  stat_summary(fun = mean,\n               geom = \"line\",\n               aes(group = common_name),\n               linewidth = 1) + \n    # customizing x axis year labels for every 5 years\n  scale_x_date(date_breaks = \"5 years\", \n               date_labels = \"%Y\") + \n  facet_wrap(~common_name,\n             scale = \"free_y\",\n             ncol = 1) + \n  # customizing colors\n  scale_color_manual(values = c(\n    \"Giant Kelp\" = \"seagreen\",\n    \"California Sheephead\" = \"dodgerblue4\",\n    \"Purple Urchin\" = \"purple\",\n    \"Red Urchin\" = \"firebrick\")) + \n  # using labs to label axes\n  labs(\n    x = \"Time (years)\",\n    y = \"Mean dry biomass (g/m^2)\") +\n  # adding custom theme \n  theme_minimal() + \n  # removing legend \n  theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\n\n\n\nData visualization in Affinity\nTo edit this visualization I used Affinity to remove the background and add axes labels. I additionally used Affinity to add icons I created on Procreate of each species to be displayed next to its corresponding plot.\n\n\n\n\nBiomass Scatter Plots\n\n\nIcons\n\n\nThe Map\n\n\nAdditional Features"
   }
 ]

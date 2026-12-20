@@ -5,16 +5,139 @@ author: "Elise LaFreniere"
 date: "2026-12-30"
 format: html
 ---
+```{r}
+#| echo: false
+#| message: false 
+#| warning: false
 
+library(tidyverse) # general use
+library(janitor) # cleaning data 
+library(here) # data organization 
+library(lubridate) # date and time 
+library(naniar) # to use gg_miss_var
+
+# reading in biomass data
+biomass <- read.csv(here("projects", 
+                      "annual_all_species_fish copy.csv"),
+                 # changing -99999 values to be na
+                 na = "-99999")
+```
 ## Background
+
+
 
 ## The Data
 
+This data comes from the [Santa Barbara Coastal Long Term Ecological Reserach](https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50), specifically from a study exploring the biomass of multitude of species found in kelp forests in the Santa Barbara Channel. This data has been ongoing since 2000 and looks at 11 different sites. 
+
 ## The Infographic 
 
-### Cleaning the data and creating the figures
+<img src="infographic_final_copy.png" style="width: 100%; height: auto;">
 
-## The Visualizations 
+## Visualizations
 
-### Working with Affinity 
+### Timeseries 
+
+#### Cleaning the data
+
+This data set explored 225 taxa of algae, invertebrates, and fish across 26 years and 11 different sites. Due to this a large part of my data cleaning process was filtering the data for only the desired species and mutating it to calculate the mean dry biomass (g/m^2^) for each species in a site in a given year. 
+
+```{r}
+#| label: visualization-of-kelp-consumption-rate
+#| message: false
+#| warning: false
+#| code-fold: true
+#| code-summary: "View code"
+# creating new object, biomass_clean
+biomass_clean <- biomass |> 
+  # cleaning names
+  clean_names() |>  
+  # filtering for desired species 
+  filter(common_name %in% c("California Sheephead", 
+                            "Red Urchin", 
+                            "Purple Urchin", 
+                            "Giant Kelp")) |> 
+  # renaming date
+  rename(original_date = date) |>  
+  # using mutate and lubridate to convert original_date 
+  # into new date column that can be used to create time series
+  mutate(
+    date = ymd(original_date),
+    year = floor_date(date, unit = "year")) |>
+  # dropping na values to use summarize
+  drop_na(dry_gm2) |> 
+  # grouping data by year species, and site
+  group_by(year,
+           common_name,
+           site) |> 
+  # using summarize to get the mean dry biomass
+  # having one mean for each site for each year
+  summarize(mean_dry_gm2 = mean(dry_gm2)) |> 
+  # ungrouping data 
+  ungroup() |> 
+  # arranging by common_name, year, and site 
+  arrange(common_name, year, site)
+```
+
+#### Creating the figure 
+
+```{r}
+#| message: false
+#| warning: false
+#| code-fold: true
+#| code-summary: "View code"
+# base layer: ggplot
+  ggplot(data = biomass_clean,
+       # year on x axis, mean dry biomass on y
+       # coloring by species name
+       mapping = aes(x = year,
+                     y = mean_dry_gm2,
+                     color = common_name)) + 
+  # second layer: geom_point
+  geom_line(aes(group = site),
+            linewidth = 0.5,
+            alpha = 0.5) + 
+  stat_summary(fun = mean,
+               geom = "line",
+               aes(group = common_name),
+               linewidth = 1) + 
+    # customizing x axis year labels for every 5 years
+  scale_x_date(date_breaks = "5 years", 
+               date_labels = "%Y") + 
+  facet_wrap(~common_name,
+             scale = "free_y",
+             ncol = 1) + 
+  # customizing colors
+  scale_color_manual(values = c(
+    "Giant Kelp" = "seagreen",
+    "California Sheephead" = "dodgerblue4",
+    "Purple Urchin" = "purple",
+    "Red Urchin" = "firebrick")) + 
+  # using labs to label axes
+  labs(
+    x = "Time (years)",
+    y = "Mean dry biomass (g/m^2)") +
+  # adding custom theme 
+  theme_minimal() + 
+  # removing legend 
+  theme(legend.position = "none")
+
+```
+
+#### Data visualization in Affinity 
+
+To edit this visualization I used Affinity to remove the background and add axes labels. I additionally used Affinity to add icons I created on Procreate of each species to be displayed next to its corresponding plot. 
+
+<img src="timeseries.jpeg" style="width: 100%; height: auto;">
+
+### Biomass Scatter Plots 
+
+### Icons 
+
+### The Map 
+
+### Additional Features 
+
+## Data Citation 
+
 
