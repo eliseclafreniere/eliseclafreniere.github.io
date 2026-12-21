@@ -102,14 +102,14 @@
     "href": "projects/infographic_fall_26.html",
     "title": "Kelp Forest Interactions Infographic",
     "section": "",
-    "text": "── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.2.0\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ ggplot2   4.0.2     ✔ tibble    3.3.1\n✔ lubridate 1.9.5     ✔ tidyr     1.3.2\n✔ purrr     1.2.1     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nAttaching package: 'janitor'\n\n\nThe following objects are masked from 'package:stats':\n\n    chisq.test, fisher.test\n\n\nhere() starts at /Users/eliselafreniere/Desktop/ENVS/Website/eliseclafreniere.github.io"
+    "text": "Giant kelp is an important foundation species that creates habitat for numerous species (Carr & Reed, 2016). This habitat can be threatened by urchin barrens, areas where sea urchins overgraze on giant kelp (Carr & Reed, 2016). Sea otters historically helped control urchin populations through top-down predation, and where they are absent urchin populations can thrive (Carr & Reed, 2016). However, in parts of southern California, including the Santa Barbara Channel, many giant kelp forests still remain intact despite the lack of sea otters. This may be due to California sheephead, another well-known urchin predator that lives in these kelp forests (Hamilton & Caselle, 2015; Tegner & Dayton, 2000).\nIn this infographic, I wanted to explore this relationship between the California sheephead, red and purple urchins, and giant kelp in the Santa Barbara Channel. I created visualizations of how these species’ mean dry biomass (g/m2) varies through time to see if the dataset is consistent with this known predator-prey relationship."
   },
   {
     "objectID": "projects/infographic_fall_26.html#the-data",
     "href": "projects/infographic_fall_26.html#the-data",
     "title": "Kelp Forest Interactions Infographic",
     "section": "The Data",
-    "text": "The Data\nThis data comes from the Santa Barbara Coastal Long Term Ecological Reserach, specifically from a study exploring the biomass of multitude of species found in kelp forests in the Santa Barbara Channel. This data has been ongoing since 2000 and looks at 11 different sites."
+    "text": "The Data\nThe data comes from the Santa Barbara Coastal Long Term Ecological Reserach site (SBC LTER), specifically from a dataset exploring the biomass of species in kelp forest at 11 different sites in the Santa Barbara Channel that has been ongoing since 2000."
   },
   {
     "objectID": "projects/infographic_fall_26.html#the-infographic",
@@ -129,21 +129,42 @@
     "objectID": "projects/infographic_fall_26.html#data-citation",
     "href": "projects/infographic_fall_26.html#data-citation",
     "title": "Kelp Forest Interactions Infographic",
-    "section": "Data Citation",
-    "text": "Data Citation"
+    "section": "Data citation",
+    "text": "Data citation"
   },
   {
     "objectID": "projects/infographic_fall_26.html#background",
     "href": "projects/infographic_fall_26.html#background",
     "title": "Kelp Forest Interactions Infographic",
-    "section": "Background",
-    "text": "Background"
+    "section": "",
+    "text": "Giant kelp is an important foundation species that creates habitat for numerous species (Carr & Reed, 2016). This habitat can be threatened by urchin barrens, areas where sea urchins overgraze on giant kelp (Carr & Reed, 2016). Sea otters historically helped control urchin populations through top-down predation, and where they are absent urchin populations can thrive (Carr & Reed, 2016). However, in parts of southern California, including the Santa Barbara Channel, many giant kelp forests still remain intact despite the lack of sea otters. This may be due to California sheephead, another well-known urchin predator that lives in these kelp forests (Hamilton & Caselle, 2015; Tegner & Dayton, 2000).\nIn this infographic, I wanted to explore this relationship between the California sheephead, red and purple urchins, and giant kelp in the Santa Barbara Channel. I created visualizations of how these species’ mean dry biomass (g/m2) varies through time to see if the dataset is consistent with this known predator-prey relationship."
   },
   {
     "objectID": "projects/infographic_fall_26.html#visualizations",
     "href": "projects/infographic_fall_26.html#visualizations",
     "title": "Kelp Forest Interactions Infographic",
     "section": "Visualizations",
-    "text": "Visualizations\nI created the base of these figures in RStudio utilizing the ggplot2 package. Each figure examines the mean dry biomass (g/m2) grouped by species, site, and year (meaning the mean dry biomass is calculated for each year at each site for a given species). This was calculated utilizing the summarize function and values double checked by hand calculations.\n\nTime series of mean dry biomass (g/m2)\nIn the time series I chose to plot the average dry biomass (g/m2) for each site to show the variations across different locations. I then used stat_summary to display the average mean biomass (g/m2) for all sites to make the overall trend for each species clear. To edit this visualization I used Affinity to remove the background and add axes labels. I additionally used Affinity to add icons I created on Procreate of each species to be displayed next to its corresponding plot.\n\n\n\nUrchin vs giant kelp biomass scatter plot\nFor this scatter plot I plotted the red and purple urchin mean dry biomass (g/m2) values on the y-axis and the giant kelp mean dry biomass (g/m2) values on the x-axis. This was further edited in Affinity to remove the background, add axes labels, and insert the giant kelp icon to make it clear with species urchin biomass was being compared to.\n\n\n\nUrchin vs California sheephead biomass scatter plot\nFor this scatter plot I plotted the red and purple urchin mean dry biomass (g/m2) values on the y-axis and the California sheephead mean dry biomass (g/m2) values on the x-axis. This was further edited in Affinity to remove the background, add axes labels, and insert the giant kelp icon to make it clear with species urchin biomass was being compared to.\n\n\n\nIcons\n\n\nThe Map\n\n\nAdditional Features"
+    "text": "Visualizations\nI created the base of these figures in RStudio with {ggplot2}. Each figure examines the mean dry biomass (g/m2) grouped by species, site, and year, so there is one value per site per species per year. I calculated this using the summarize() function, then double-checked the calculations by hand.\n\nTime series of mean dry biomass (g/m2)\nIn the time series I chose to plot the mean dry biomass (g/m2) for each site as thin lines to show the variations across different locations. I then used stat_summary() to display the mean dry biomass (g/m2) for all sites to make the overall trend for each species clear. To edit this visualization I used Affinity to remove the background and add axes labels. I additionally used Affinity to add icons I created on Procreate of each species to be displayed next to its corresponding plot.\n\n\n\nUrchin vs giant kelp biomass scatter plot\nFor this scatter plot I plotted the red and purple urchin mean dry biomass (g/m2) values on the y-axis and the giant kelp mean dry biomass (g/m2) values on the x-axis. This was further edited in Affinity to remove the background, add axes labels, and insert the giant kelp icon to make it clear which species urchin biomass was being compared to.\n\n\n\nUrchin vs California sheephead biomass scatter plot\nFor this scatter plot I plotted the red and purple urchin mean dry biomass (g/m2) values on the y-axis and the California sheephead mean dry biomass (g/m2) values on the x-axis. This was further edited in Affinity to remove the background, add axes labels, and insert the California sheephead icon to make it clear which species urchin biomass was being compared to."
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#additional-feautures",
+    "href": "projects/infographic_fall_26.html#additional-feautures",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "Additional feautures",
+    "text": "Additional feautures\nThroughout the infographic I utilized colors to refer to each of the species: green for giant kelp, blue for California sheephead, red for red urchins, and purple for purple urchins. All colors came from RStudio’s built in colors. I additionally included a map of the Santa Barbara Channel to show the specific sites that are included in the study. I took a screenshot from the map included on the SBC LTER then used image trace in Affinity to turn the image into an editable vector. I additionally added a kelp border (created in Procreate) at the top of the infographoc to create framing around the title and set the theme for the infographic."
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#the-code",
+    "href": "projects/infographic_fall_26.html#the-code",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "The code",
+    "text": "The code"
+  },
+  {
+    "objectID": "projects/infographic_fall_26.html#references",
+    "href": "projects/infographic_fall_26.html#references",
+    "title": "Kelp Forest Interactions Infographic",
+    "section": "References",
+    "text": "References\n\nCarr, M. H., & Reed, D. C. (2016). Shallow rocky reefs and kelp forests. In H. Mooney & E. Zavaleta (Eds.), Ecosystems of California (pp. 311–336). University of California Press.\nHamilton, S. L., & Caselle, J. E. (2015). Exploitation and recovery of a sea urchin predator has implications for the resilience of southern California kelp forests. Proceedings of the Royal Society B: Biological Sciences, 282(1799), 20141817–20141817. https://doi.org/10.1098/rspb.2014.1817\nTegner, M. J., & Dayton, P. K. (1981). Population Structure, Recruitment and Mortality of Two Sea Urchins (Strongylocentrotus franciscanus and S. purpuratus) in a Kelp Forest. Marine Ecology Progress Series, 5(3), 255–268. http://www.jstor.org/stable/24813148"
   }
 ]

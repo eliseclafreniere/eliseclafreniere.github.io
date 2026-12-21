@@ -5,29 +5,15 @@ author: "Elise LaFreniere"
 date: "2026-12-30"
 format: html
 ---
-```{r}
-#| echo: false
-#| message: false 
-#| warning: false
-
-library(tidyverse) # general use
-library(janitor) # cleaning data 
-library(here) # data organization 
-library(lubridate) # date and time 
-
-# reading in biomass data
-biomass <- read.csv(here("projects", 
-                      "annual_all_species_fish copy.csv"),
-                 # changing -99999 values to be na
-                 na = "-99999")
-```
 ## Background
 
+Giant kelp is an important foundation species that creates habitat for numerous species (Carr & Reed, 2016). This habitat can be threatened by urchin barrens, areas where sea urchins overgraze on giant kelp (Carr & Reed, 2016). Sea otters historically helped control urchin populations through top-down predation, and where they are absent urchin populations can thrive (Carr & Reed, 2016). However, in parts of southern California, including the Santa Barbara Channel, many giant kelp forests still remain intact despite the lack of sea otters. This may be due to California sheephead, another well-known urchin predator that lives in these kelp forests (Hamilton & Caselle, 2015; Tegner & Dayton, 2000). 
 
+In this infographic, I wanted to explore this relationship between the California sheephead, red and purple urchins, and giant kelp in the Santa Barbara Channel. I created visualizations of how these species' mean dry biomass (g/m^2^) varies through time to see if the dataset is consistent with this known predator-prey relationship. 
 
 ## The Data
 
-This data comes from the [Santa Barbara Coastal Long Term Ecological Reserach](https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50), specifically from a study exploring the biomass of multitude of species found in kelp forests in the Santa Barbara Channel. This data has been ongoing since 2000 and looks at 11 different sites. 
+The data comes from the [Santa Barbara Coastal Long Term Ecological Reserach](https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50) site (SBC LTER), specifically from a dataset exploring the biomass of species in kelp forest at 11 different sites in the Santa Barbara Channel that has been ongoing since 2000. 
 
 ## The Infographic 
 
@@ -35,11 +21,11 @@ This data comes from the [Santa Barbara Coastal Long Term Ecological Reserach](h
 
 ## Visualizations
 
-I created the base of these figures in RStudio utilizing the ggplot2 package. Each figure examines the mean dry biomass (g/m^2^) grouped by species, site, and year (meaning the mean dry biomass is calculated for each year at each site for a given species). This was calculated utilizing the summarize function and values double checked by hand calculations. 
+I created the base of these figures in RStudio with {ggplot2}. Each figure examines the mean dry biomass (g/m^2^) grouped by species, site, and year, so there is one value per site per species per year. I calculated this using the summarize() function, then double-checked the calculations by hand. 
 
 ### Time series of mean dry biomass (g/m^2^)
 
-In the time series I chose to plot the average dry biomass (g/m^2^) for each site to show the variations across different locations. I then used stat_summary to display the average mean biomass (g/m^2^) for all sites to make the overall trend for each species clear. To edit this visualization I used Affinity to remove the background and add axes labels. I additionally used Affinity to add icons I created on Procreate of each species to be displayed next to its corresponding plot. 
+In the time series I chose to plot the mean dry biomass (g/m^2^) for each site as thin lines to show the variations across different locations. I then used stat_summary() to display the mean dry biomass (g/m^2^) for all sites to make the overall trend for each species clear. To edit this visualization I used Affinity to remove the background and add axes labels. I additionally used Affinity to add icons I created on Procreate of each species to be displayed next to its corresponding plot. 
 
 <img src="timeseries.jpeg" style="width: 80%; height: auto;">
 
@@ -57,12 +43,19 @@ For this scatter plot I plotted the red and purple urchin mean dry biomass (g/m^
 
 ## Additional feautures 
 
-Throughout the infographic I utilized colors to refer to each of the species: green for giant kelp, blue for California sheephead, red for red urchins, and purple for purple urchins. All colors came from RStudio's built in colors. I additionally included a map of the Santa Barbara Channel to show the specific sites that are included in the study. I took a screenshot from the map included on the SBC LTER then used image trace in Affinity to turn the image into an editable vector. I additionally added a kelp border (cretaed in Procreate) at the top of the infographoc to create framing around the title and set the theme for the infographic. 
+Throughout the infographic I utilized colors to refer to each of the species: green for giant kelp, blue for California sheephead, red for red urchins, and purple for purple urchins. All colors came from RStudio's built in colors. I additionally included a map of the Santa Barbara Channel to show the specific sites that are included in the study. I took a screenshot from the map included on the SBC LTER then used image trace in Affinity to turn the image into an editable vector. I additionally added a kelp border (created in Procreate) at the top of the infographoc to create framing around the title and set the theme for the infographic. 
 
 ## The code
 
 ## Data citation 
 
-## References citation
+## References
 
+::: {style="padding-left: 2em; text-indent: -2em;"}
+Carr, M. H., & Reed, D. C. (2016). Shallow rocky reefs and kelp forests. In H. Mooney & E. Zavaleta (Eds.), *Ecosystems of California* (pp. 311–336). University of California Press.
+
+Hamilton, S. L., & Caselle, J. E. (2015). Exploitation and recovery of a sea urchin predator has implications for the resilience of southern California kelp forests. *Proceedings of the Royal Society B: Biological Sciences, 282*(1799), 20141817–20141817. https://doi.org/10.1098/rspb.2014.1817
+
+Tegner, M. J., & Dayton, P. K. (1981). Population Structure, Recruitment and Mortality of Two Sea Urchins (Strongylocentrotus franciscanus and S. purpuratus) in a Kelp Forest. *Marine Ecology Progress Series*, 5(3), 255–268. http://www.jstor.org/stable/24813148
+:::
 
