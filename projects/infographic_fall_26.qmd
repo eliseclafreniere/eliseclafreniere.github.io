@@ -1,23 +1,23 @@
 ---
-title: "Kelp Forest Interactions Infographic"
-description: "An infographic exploring urchins, giant kelp, and California sheephead biomass in the Santa Barbara Channel." 
+title: "Keeping Urchins in Check"
+description: "An infographic exploring red and purple urchins, giant kelp, and California sheephead interactions in the Santa Barbara Channel." 
 author: "Elise LaFreniere" 
-date: "2026-12-30"
+date: "2026-12-21"
 format: html
 ---
 ## Background
 
-Giant kelp is an important foundation species that creates habitat for numerous species (Carr & Reed, 2016). This habitat can be threatened by urchin barrens, areas where sea urchins overgraze on giant kelp (Carr & Reed, 2016). Sea otters historically helped control urchin populations through top-down predation, and where they are absent urchin populations can thrive (Carr & Reed, 2016). However, in parts of southern California, including the Santa Barbara Channel, many giant kelp forests still remain intact despite the lack of sea otters. This may be due to California sheephead, another well-known urchin predator that lives in these kelp forests (Hamilton & Caselle, 2015; Tegner & Dayton, 2000). 
+Giant kelp is an important ecosystem that creates habitat for numerous species (Carr & Reed, 2016). This habitat can be threatened by urchin barrens, areas where sea urchins overgraze on giant kelp (Carr & Reed, 2016). Sea otters historically helped control urchin populations through top-down predation, yet where they are absent urchin populations can thrive (Carr & Reed, 2016). However, in parts of southern California, including the Santa Barbara Channel, many giant kelp forests still remain intact despite the lack of sea otters. This may be due to the  role of California sheephead, another well-known urchin predator that lives in these kelp forests (Hamilton & Caselle, 2015; Tegner & Dayton, 2000). 
 
-In this infographic, I wanted to explore this relationship between the California sheephead, red and purple urchins, and giant kelp in the Santa Barbara Channel. I created visualizations of how these species' mean dry biomass (g/m^2^) varies through time to see if the dataset is consistent with this known predator-prey relationship. 
+In this infographic, I wanted to explore this relationship between California sheephead, red and purple urchins, and giant kelp in the Santa Barbara Channel. I created visualizations of how these species' mean dry biomass (g/m^2^) varies through time to see if the studied dataset is consistent with this known predator-prey relationship. 
 
 ## The Data
 
-The data comes from the [Santa Barbara Coastal Long Term Ecological Reserach](https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50) site (SBC LTER), specifically from a dataset exploring the biomass of species in kelp forest at 11 different sites in the Santa Barbara Channel that has been ongoing since 2000. 
+The data comes from the [Santa Barbara Coastal Long Term Ecological Reserach](https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50) site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been ongoing since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel. 
 
 ## The Infographic 
 
-<img src="infographic_final_copy.png" style="width: 100%; height: auto;">
+<img src="infographic.png" style="width: 100%; height: auto;">
 
 ## Visualizations
 
@@ -25,29 +25,351 @@ I created the base of these figures in RStudio with {ggplot2}. Each figure exami
 
 ### Time series of mean dry biomass (g/m^2^)
 
-In the time series I chose to plot the mean dry biomass (g/m^2^) for each site as thin lines to show the variations across different locations. I then used stat_summary() to display the mean dry biomass (g/m^2^) for all sites to make the overall trend for each species clear. To edit this visualization I used Affinity to remove the background and add axes labels. I additionally used Affinity to add icons I created on Procreate of each species to be displayed next to its corresponding plot. 
+In the time series I chose to plot the mean dry biomass (g/m^2^) for each site as thin lines to show the variations across different locations. I then used stat_summary() to display the mean dry biomass (g/m^2^) of all sites to make the overall trend for each species clear. In Affinity I removed the background lines from the figure, changed the font, and added icons of each species that I created in Procreate next to each corresponding plot. 
 
 <img src="timeseries.jpeg" style="width: 80%; height: auto;">
 
-### Urchin vs giant kelp biomass scatter plot
+### Urchin mean dry biomass (g/m^2^) correlation scatter plots
 
-For this scatter plot I plotted the red and purple urchin mean dry biomass (g/m^2^) values on the y-axis and the giant kelp mean dry biomass (g/m^2^) values on the x-axis. This was further edited in Affinity to remove the background, add axes labels, and insert the giant kelp icon to make it clear which species urchin biomass was being compared to. 
+I plotted the red and purple urchin mean dry biomass (g/m^2^) values on the y-axis, and the giant kelp mean dry biomass (g/m^2^) values on the x-axis. In Affinity I removed the background lines, edited the font, and placed the giant kelp icon near the figure to highlight the species that urchin mean dry biomass is being compared to.  
 
 <img src="kelp_urchin_scatter_plot.jpeg" style="width: 80%; height: auto;">
 
 ### Urchin vs California sheephead biomass scatter plot
 
-For this scatter plot I plotted the red and purple urchin mean dry biomass (g/m^2^) values on the y-axis and the California sheephead mean dry biomass (g/m^2^) values on the x-axis. This was further edited in Affinity to remove the background, add axes labels, and insert the California sheephead icon to make it clear which species urchin biomass was being compared to. 
+I plotted the red and purple urchin mean dry biomass (g/m^2^) values on the y-axis and the California sheephead mean dry biomass (g/m^2^) values on the x-axis. In Affinity I removed the background lines, edited the font, and added the California sheephead icon to make the species mean dry biomass (g/m^2^) that urchins are being comapred to clear. 
 
 <img src="sheephead_urchin_scatter_plot.jpeg" style="width: 80%; height: auto;">
 
-## Additional feautures 
+## Additional design choices
 
-Throughout the infographic I utilized colors to refer to each of the species: green for giant kelp, blue for California sheephead, red for red urchins, and purple for purple urchins. All colors came from RStudio's built in colors. I additionally included a map of the Santa Barbara Channel to show the specific sites that are included in the study. I took a screenshot from the map included on the SBC LTER then used image trace in Affinity to turn the image into an editable vector. I additionally added a kelp border (created in Procreate) at the top of the infographoc to create framing around the title and set the theme for the infographic. 
+**Colors:** I matched colors to species names to make the visualizations clear: blue for California sheephead, green for giant kelp, purple for purple urchins, and red for red urchins. 
+
+| Species | R color name | Hex code |
+|---|---|---|
+| Giant kelp | `seagreen` | `#2E8B57` |
+| California sheephead | `dodgerblue4` | `#104E8B` |
+| Purple urchin | `purple` | `#A020F0` |
+| Red urchin | `firebrick` | `#B22222` |
+
+**Map:** I included a map from where the sites studied were located in the Santa Barbara Channel (Reed & Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector. 
+
+**Icons and illustration:** I created an icon for each species and the kelp border for the top of the infographic in Procreate. The icons were created to compliment the figures, and the kelp border was created to frame the title. 
+
+**Font:** I utilized the font Hanken Grotesk for its clean minimal look. 
 
 ## The code
 
+The code can also be viewed in my [GitHub respository](https://github.com/ENVS-193DD/199RA_Fall-2026/blob/main/code/info_code/infographic_exploration.qmd). 
+
+#### Set-up
+
+```{r}
+#| message: false
+#| warning: false
+#| code-fold: true
+#| code-summary: "View code"
+#| output: false
+
+##~~~~~~~~~~~~~~~~~~~~~~~~~~~~Loading in packages~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##
+
+library(tidyverse) # general use
+library(janitor) # cleaning data 
+library(here) # data organization 
+library(lubridate) # date and time 
+library(naniar) # to use gg_miss_var
+
+##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Reading in biomass data~~~~~~~~~~~~~~~~~~~~~~~~##
+
+biomass <- read.csv(here("projects", 
+                      "annual_all_species_fish_copy.csv"),
+                 # changing -99999 values to be na
+                 na = "-99999")
+
+##~~~~~~~~~~~~~~~~~~~~~~~~~~Checking missing data~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##
+biomass_missing <- biomass |> 
+  # cleaning names
+  clean_names() |> 
+  # filter for desired species
+  filter(common_name %in% c("California Sheephead", 
+                            "Red Urchin", 
+                            "Purple Urchin", 
+                            "Giant Kelp")) |> 
+  # selecting for dry mass and common name
+  select(dry_gm2, common_name, site) |> 
+  # using gg_miss_var to check for "na" data for species
+  gg_miss_var(facet = common_name)
+
+# looking at missing values
+view(biomass_missing)
+
+# Giant kelp has 2 missing drygm2 values and California sheephead has 10 missing drygm2 values. This will be kept in mind during visualization and analysis
+```
+
+#### Time series figure
+
+```{r}
+#| message: false
+#| warning: false
+#| code-fold: true
+#| code-summary: "View code"
+#| output: false
+##~~~~~~~~~~~~~~~~~~~~~~~~~~Cleaning Data~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##
+# creating new object, biomass_clean
+biomass_clean <- biomass |> 
+  # cleaning names
+  clean_names() |>  
+  # filtering for desired species 
+  filter(common_name %in% c("California Sheephead", 
+                            "Red Urchin", 
+                            "Purple Urchin", 
+                            "Giant Kelp")) |> 
+  # renaming date
+  rename(original_date = date) |>  
+  # using mutate and lubridate to convert original_date 
+  # into new date column that can be used to create time series
+  mutate(
+    date = ymd(original_date),
+    year = floor_date(date, unit = "year")) |>
+  # dropping na values to use summarize
+  drop_na(dry_gm2) |> 
+  # grouping data by year species, and site
+  group_by(year,
+           common_name,
+           site) |> 
+  # using summarize to get the mean dry biomass
+  # having one mean for each site for each year
+  summarize(mean_dry_gm2 = mean(dry_gm2)) |> 
+  # ungrouping data 
+  ungroup() |> 
+  # arranging by common_name, year, and site 
+  arrange(common_name, year, site)
+
+##~~~~~~~~~~~~~~~~~~~~~~~~Checking biomass calculations~~~~~~~~~~~~~~~~~~~~~~~##
+
+check_biomass_mean <- biomass |> 
+  clean_names() |>  
+  # filtering for desired species 
+  filter(common_name %in% c("California Sheephead", 
+                            "Red Urchin", 
+                            "Purple Urchin", 
+                            "Giant Kelp")) |> 
+  # renaming date
+  rename(original_date = date) |>  
+  # using mutate and lubridate to convert original_date 
+  # into new date column that can be used to create time series
+  mutate(
+    date = ymd(original_date),
+    year = floor_date(date, unit = "year")) |>
+  # dropping na values to use summarize
+  drop_na(dry_gm2) |> 
+  # arranging by common name, year, and site
+  arrange(common_name, year, site) |> 
+  # relocating year, site common_name, and dry_gm2 to front of data frame
+  relocate(year, site, common_name, dry_gm2)
+
+##~~~~~~~~~~Calculating how much sheephead population increases by~~~~~~~~~~~~## 
+
+# creating new object to view sheephead average means per site
+sheephead_calculation <- biomass_clean |> 
+  # filtering for sheephead
+  filter(common_name == "California Sheephead") |> 
+  # grouping data by year 
+  group_by(year) |>  
+  # taking the average mean per year (combing sites)
+  summarize(avg_mean = mean(mean_dry_gm2)) |> 
+  # arranging data in ascending order
+  arrange(avg_mean)
+
+##~~~~~~~~~~~~~~~~~~~~~~~~~~~~Creating visualization~~~~~~~~~~~~~~~~~~~~~~~~~~##
+
+# base layer: ggplot
+  ggplot(data = biomass_clean,
+       # year on x axis, mean dry biomass on y
+       # coloring by species name
+       mapping = aes(x = year,
+                     y = mean_dry_gm2,
+                     color = common_name)) + 
+  # second layer: geom_point
+  geom_line(aes(group = site),
+            linewidth = 0.5,
+            alpha = 0.5) + 
+  stat_summary(fun = mean,
+               geom = "line",
+               aes(group = common_name),
+               linewidth = 1) + 
+    # customizing x axis year labels for every 5 years
+  scale_x_date(date_breaks = "5 years", 
+               date_labels = "%Y") + 
+  facet_wrap(~common_name,
+             scale = "free_y",
+             ncol = 1) + 
+  # customizing colors
+  scale_color_manual(values = c(
+    "Giant Kelp" = "seagreen",
+    "California Sheephead" = "dodgerblue4",
+    "Purple Urchin" = "purple",
+    "Red Urchin" = "firebrick")) + 
+  # using labs to label axes
+  labs(
+    x = "Time (years)",
+    y = "Mean dry biomass (g/m^2)") +
+  # adding custom theme 
+  theme_minimal() + 
+  # removing legend 
+  theme(legend.position = "none")
+```
+
+#### Urchin vs California sheephead scatter plot
+
+```{r}
+#| message: false
+#| warning: false
+#| code-fold: true
+#| code-summary: "View code"
+#| output: false
+##~~~~~~~~~~~~~~~~~~~~~~~Clean data~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##
+
+# creating new object to look compare sheephead and urchin biomass
+sheephead_and_urchin <- biomass |> 
+  # clean names
+  clean_names() |>  
+  # filtering by urchin and sheephead
+  filter(common_name %in% c("California Sheephead", 
+                            "Purple Urchin", 
+                            "Red Urchin")) |> 
+  # renaming date for lubridate adjustment
+  rename(original_date = date) |>  
+  # using mutate and lubridate to convert original_date
+  # into new date column to look at by year
+  mutate(
+    date = ymd(original_date),
+    year = floor_date(date, unit = "year")) |>
+  # dropping missing dry_gm2 values
+  drop_na(dry_gm2) |> 
+  # grouping by year and common_name
+  group_by(year,
+           common_name,
+           site) |> 
+  # using summarize to find mean dry_gm2 and make one row per year
+  summarize(mean_dry_gm2 = mean(dry_gm2)) |> 
+  # ungrouping
+  ungroup() |> 
+  # using pivot_wider to look at CA sheephead and urchin as columns with values from mean_dry_gm2
+  pivot_wider(
+    names_from = common_name,
+    values_from = mean_dry_gm2) |> 
+  # cleaning names
+  clean_names()
+
+
+##~~~~~~~~~~~~~~~~~~~~~~~~~Creating visualization~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##
+
+# base layer: ggplot
+ggplot(sheephead_and_urchin) + 
+  # looking at CA sheephead biomass on x axis, purple urchin on y
+  aes(x = california_sheephead) + 
+  # second layer: geom_point
+  # plotting purple urchins on y axis
+  geom_point(aes(y = purple_urchin,
+                color = "Purple Urchin"),
+             alpha = 0.5,
+             size = 2.5) +  
+  # plotting red urchins on y axis 
+  geom_point(aes(y = red_urchin,
+                 color = "Red Urchin"),
+             alpha = 0.5,
+             size = 2.5) + 
+  # adding custom colors
+  scale_color_manual(values = c(
+    "Purple Urchin" = "purple",
+    "Red Urchin" = "firebrick")) + 
+  # using labs to label axes
+  labs(
+    x = "California sheephead mean dry biomass (g/m^2)",
+    y = "Urchin mean dry biomass (g/m^2)") +
+  # custom theme
+  theme_minimal() + 
+  # removing legend position 
+  theme(legend.position = "none")
+```
+
+#### Urchin vs giant kelp scatter plot
+
+```{r}
+#| message: false
+#| warning: false
+#| code-fold: true
+#| code-summary: "View code"
+#| output: false
+##~~~~~~~~~~~~~~~~~~~~~~~~~~~Clean data~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##
+
+kelp_and_urchin <- biomass |> 
+  # clean names
+  clean_names() |>  
+  # filtering by urchin and sheephead
+  filter(common_name %in% c("Giant Kelp", 
+                            "Purple Urchin", 
+                            "Red Urchin")) |> 
+  # renaming date for lubridate adjustment
+  rename(original_date = date) |>  
+  # using mutate and lubridate to convert original_date
+  # into new date column to look at by year
+  mutate(
+    date = ymd(original_date),
+    year = floor_date(date, unit = "year")) |>
+  # dropping missing dry_gm2 values
+  drop_na(dry_gm2) |> 
+  # grouping by year and common_name
+  group_by(year,
+           common_name,
+           site) |> 
+  # using summarize to find mean dry_gm2 and make one row per year
+  summarize(mean_dry_gm2 = mean(dry_gm2)) |> 
+  # ungrouping
+  ungroup() |> 
+  # using pivot_wider to look at CA sheephead and urchin as columns with values from mean_dry_gm2
+  pivot_wider(
+    names_from = common_name,
+    values_from = mean_dry_gm2) |> 
+  # cleaning names
+  clean_names()
+
+##~~~~~~~~~~~~~~~~~~~~~`~~~~~~~Creating visualization~~~~~~~~~~~`~~~~~~~~~~~~~##
+
+# base layer: ggplot
+ggplot(kelp_and_urchin) + 
+  # looking at kelp biomass on x axis, purple and red urchins on y
+  aes(x = giant_kelp) + 
+  # second layer: geom_point
+  # plotting purple urchins on y axis 
+  geom_point(aes(y = purple_urchin,
+                color = "Purple Urchin"),
+             alpha = 0.5, 
+             size = 2.5) +  
+  # plotting red urchins on y axis 
+  geom_point(aes(y = red_urchin,
+                 color = "Red Urchin"),
+             alpha = 0.5,
+             size = 2.5) + 
+  # using labs to label axes
+  scale_color_manual(values = c(
+    "Purple Urchin" = "purple",
+    "Red Urchin" = "firebrick")) + 
+  labs(
+    x = "Giant kelp mean dry biomass (g/m^2)",
+    y = "Urchin mean dry biomass (g/m^2)") +
+  # custom theme
+  theme_minimal() + 
+  # removing legend 
+  theme(legend.position = "none")
+```
+
 ## Data citation 
+
+::: {style="padding-left: 2em; text-indent: -2em;"}
+Reed, D., & Miller, R. (2026). *SBC LTER: Reef: Annual time series of biomass for kelp forest species, ongoing since 2000* (Version 21) [Data set]. Environmental Data Initiative. https://doi.org/10.6073/pasta/044de07ce751067a6b3fcd32b3d10b3e.
+:::
 
 ## References
 
@@ -58,4 +380,3 @@ Hamilton, S. L., & Caselle, J. E. (2015). Exploitation and recovery of a sea urc
 
 Tegner, M. J., & Dayton, P. K. (1981). Population Structure, Recruitment and Mortality of Two Sea Urchins (Strongylocentrotus franciscanus and S. purpuratus) in a Kelp Forest. *Marine Ecology Progress Series*, 5(3), 255–268. http://www.jstor.org/stable/24813148
 :::
-
