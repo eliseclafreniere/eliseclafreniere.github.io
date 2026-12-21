@@ -109,7 +109,7 @@
     "href": "projects/infographic_fall_26.html#the-data",
     "title": "Keeping Urchins in Check",
     "section": "The Data",
-    "text": "The Data\nThe data comes from the Santa Barbara Coastal Long Term Ecological Reserach site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been collected since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel."
+    "text": "The Data\nThe data comes from the Santa Barbara Coastal Long Term Ecological Research site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been collected since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel (Reed & Miller, 2026)."
   },
   {
     "objectID": "projects/infographic_fall_26.html#the-infographic",
@@ -172,6 +172,6 @@
     "href": "projects/infographic_fall_26.html#additional-design-choices",
     "title": "Keeping Urchins in Check",
     "section": "Additional design choices",
-    "text": "Additional design choices\nColors: I matched colors to species to make the visualizations clear: blue for California sheephead, green for giant kelp, purple for purple urchins, and red for red urchins.\n\n\n\nSpecies\nR color name\nHex code\n\n\n\n\nGiant kelp\nseagreen\n#2E8B57\n\n\nCalifornia sheephead\ndodgerblue4\n#104E8B\n\n\nPurple urchin\npurple\n#A020F0\n\n\nRed urchin\nfirebrick\n#B22222\n\n\n\nMap: I included a map showing where the sites studied are located in the Santa Barbara Channel (Reed & Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector.\nIcons and illustrations: I created an icon for each species and the kelp border for the top of the infographic in Procreate. The icons were created to complement the figures, and the kelp border was created to frame the title.\nFont: I used the font Hanken Grotesk for its clean minimal look."
+    "text": "Additional design choices\nColors: I matched colors to species to make the visualizations clear: blue for California sheephead, green for giant kelp, purple for purple urchins, and red for red urchins.\n\n\n\nSpecies\nR color name\nHex code\n\n\n\n\nGiant kelp\nseagreen\n#2E8B57\n\n\nCalifornia sheephead\ndodgerblue4\n#104E8B\n\n\nPurple urchin\npurple\n#A020F0\n\n\nRed urchin\nfirebrick\n#B22222\n\n\n\nMap: I included a map showing where study sites are located in the Santa Barbara Channel (Reed & Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector.\nIcons and illustrations: I created an icon for each species and the kelp border for the top of the infographic in Procreate. The icons were created to complement the figures, and the kelp border was created to frame the title.\nFont: I used the font Hanken Grotesk for its clean minimal look."
   }
 ]

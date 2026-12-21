@@ -226,7 +226,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The Data</h2>
-<p>The data comes from the <a href="https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50">Santa Barbara Coastal Long Term Ecological Reserach</a> site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been collected since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel.</p>
+<p>The data comes from the <a href="https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50">Santa Barbara Coastal Long Term Ecological Research</a> site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been collected since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel (Reed &amp; Miller, 2026).</p>
 </section>
 <section id="the-infographic" class="level2">
 <h2 class="anchored" data-anchor-id="the-infographic">The Infographic</h2>
@@ -234,10 +234,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="visualizations" class="level2">
 <h2 class="anchored" data-anchor-id="visualizations">Visualizations</h2>
-<p>I created the base of these figures in RStudio with {ggplot2}. Each figure examines the mean dry biomass (g/m<sup>2</sup>) grouped by species, site, and year, so there is one value per site per species per year. I calculated this using the summarize() function, then double-checked the calculations by hand.</p>
+<p>I created the base of these figures in RStudio with {ggplot2}. Each figure examines the mean dry biomass (g/m<sup>2</sup>) grouped by species, site, and year, so there is one value per site per species per year. I calculated this using the <code>summarize()</code> function, then double-checked the calculations by hand.</p>
 <section id="time-series-of-mean-dry-biomass-gm2" class="level3">
 <h3 class="anchored" data-anchor-id="time-series-of-mean-dry-biomass-gm2">Time series of mean dry biomass (g/m<sup>2</sup>)</h3>
-<p>In the time series, I chose to plot the mean dry biomass (g/m<sup>2</sup>) for each site as thin lines to show the variations across different locations. I then used stat_summary() to display the mean dry biomass (g/m<sup>2</sup>) of all sites to make the overall trend for each species clear. In Affinity I removed the background lines from the figure, changed the font, and added icons of each species that I created in Procreate next to each corresponding plot.</p>
+<p>In the time series, I chose to plot the mean dry biomass (g/m<sup>2</sup>) for each site as thin lines to show the variations across different locations. I then used <code>stat_summary()</code> to display the mean dry biomass (g/m<sup>2</sup>) of all sites to make the overall trend for each species clear. In Affinity I removed the background lines from the figure, changed the font, and added icons of each species that I created in Procreate next to each corresponding plot.</p>
 <p><img src="timeseries.jpeg" style="width: 80%; height: auto;"></p>
 </section>
 <section id="urchin-vs-giant-kelp-biomass-scatter-plot" class="level3">
@@ -285,7 +285,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><strong>Map:</strong> I included a map showing where the sites studied are located in the Santa Barbara Channel (Reed &amp; Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector.</p>
+<p><strong>Map:</strong> I included a map showing where study sites are located in the Santa Barbara Channel (Reed &amp; Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector.</p>
 <p><strong>Icons and illustrations:</strong> I created an icon for each species and the kelp border for the top of the infographic in Procreate. The icons were created to complement the figures, and the kelp border was created to frame the title.</p>
 <p><strong>Font:</strong> I used the font Hanken Grotesk for its clean minimal look.</p>
 </section>
