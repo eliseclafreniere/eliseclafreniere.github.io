@@ -170,7 +170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#visualizations" id="toc-visualizations" class="nav-link" data-scroll-target="#visualizations">Visualizations</a>
   <ul class="collapse">
   <li><a href="#time-series-of-mean-dry-biomass-gm2" id="toc-time-series-of-mean-dry-biomass-gm2" class="nav-link" data-scroll-target="#time-series-of-mean-dry-biomass-gm2">Time series of mean dry biomass (g/m<sup>2</sup>)</a></li>
-  <li><a href="#urchin-mean-dry-biomass-gm2-correlation-scatter-plots" id="toc-urchin-mean-dry-biomass-gm2-correlation-scatter-plots" class="nav-link" data-scroll-target="#urchin-mean-dry-biomass-gm2-correlation-scatter-plots">Urchin mean dry biomass (g/m<sup>2</sup>) correlation scatter plots</a></li>
+  <li><a href="#urchin-vs-giant-kelp-biomass-scatter-plot" id="toc-urchin-vs-giant-kelp-biomass-scatter-plot" class="nav-link" data-scroll-target="#urchin-vs-giant-kelp-biomass-scatter-plot">Urchin vs giant kelp biomass scatter plot</a></li>
   <li><a href="#urchin-vs-california-sheephead-biomass-scatter-plot" id="toc-urchin-vs-california-sheephead-biomass-scatter-plot" class="nav-link" data-scroll-target="#urchin-vs-california-sheephead-biomass-scatter-plot">Urchin vs California sheephead biomass scatter plot</a></li>
   </ul></li>
   <li><a href="#additional-design-choices" id="toc-additional-design-choices" class="nav-link" data-scroll-target="#additional-design-choices">Additional design choices</a></li>
@@ -221,12 +221,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>
-<p>Giant kelp is an important ecosystem that creates habitat for numerous species (Carr &amp; Reed, 2016). This habitat can be threatened by urchin barrens, areas where sea urchins overgraze on giant kelp (Carr &amp; Reed, 2016). Sea otters historically helped control urchin populations through top-down predation, yet where they are absent urchin populations can thrive (Carr &amp; Reed, 2016). However, in parts of southern California, including the Santa Barbara Channel, many giant kelp forests still remain intact despite the lack of sea otters. This may be due to the role of California sheephead, another well-known urchin predator that lives in these kelp forests (Hamilton &amp; Caselle, 2015; Tegner &amp; Dayton, 2000).</p>
-<p>In this infographic, I wanted to explore this relationship between California sheephead, red and purple urchins, and giant kelp in the Santa Barbara Channel. I created visualizations of how these species’ mean dry biomass (g/m<sup>2</sup>) varies through time to see if the studied dataset is consistent with this known predator-prey relationship.</p>
+<p>Giant kelp is an ecosystem engineer that creates habitat for numerous species (Carr &amp; Reed, 2016). This habitat can be threatened by urchin barrens, areas where sea urchins overgraze giant kelp (Carr &amp; Reed, 2016). Sea otters historically helped control urchin populations through top-down predation, yet where they are absent, urchin populations can thrive (Carr &amp; Reed, 2016). However, in parts of southern California, including the Santa Barbara Channel, many giant kelp forests remain intact despite the lack of sea otters. This may be due to the role of California sheephead, another well-known urchin predator that lives in these kelp forests (Hamilton &amp; Caselle, 2015; Tegner &amp; Dayton, 2000).</p>
+<p>In this infographic, I wanted to explore this relationship between California sheephead, red and purple urchins, and giant kelp in the Santa Barbara Channel. I created visualizations of how these species’ mean dry biomass (g/m<sup>2</sup>) varies through time to see whether the dataset is consistent with this known predator-prey relationship.</p>
 </section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The Data</h2>
-<p>The data comes from the <a href="https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50">Santa Barbara Coastal Long Term Ecological Reserach</a> site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been ongoing since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel.</p>
+<p>The data comes from the <a href="https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50">Santa Barbara Coastal Long Term Ecological Reserach</a> site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been collected since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel.</p>
 </section>
 <section id="the-infographic" class="level2">
 <h2 class="anchored" data-anchor-id="the-infographic">The Infographic</h2>
@@ -237,23 +237,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>I created the base of these figures in RStudio with {ggplot2}. Each figure examines the mean dry biomass (g/m<sup>2</sup>) grouped by species, site, and year, so there is one value per site per species per year. I calculated this using the summarize() function, then double-checked the calculations by hand.</p>
 <section id="time-series-of-mean-dry-biomass-gm2" class="level3">
 <h3 class="anchored" data-anchor-id="time-series-of-mean-dry-biomass-gm2">Time series of mean dry biomass (g/m<sup>2</sup>)</h3>
-<p>In the time series I chose to plot the mean dry biomass (g/m<sup>2</sup>) for each site as thin lines to show the variations across different locations. I then used stat_summary() to display the mean dry biomass (g/m<sup>2</sup>) of all sites to make the overall trend for each species clear. In Affinity I removed the background lines from the figure, changed the font, and added icons of each species that I created in Procreate next to each corresponding plot.</p>
+<p>In the time series, I chose to plot the mean dry biomass (g/m<sup>2</sup>) for each site as thin lines to show the variations across different locations. I then used stat_summary() to display the mean dry biomass (g/m<sup>2</sup>) of all sites to make the overall trend for each species clear. In Affinity I removed the background lines from the figure, changed the font, and added icons of each species that I created in Procreate next to each corresponding plot.</p>
 <p><img src="timeseries.jpeg" style="width: 80%; height: auto;"></p>
 </section>
-<section id="urchin-mean-dry-biomass-gm2-correlation-scatter-plots" class="level3">
-<h3 class="anchored" data-anchor-id="urchin-mean-dry-biomass-gm2-correlation-scatter-plots">Urchin mean dry biomass (g/m<sup>2</sup>) correlation scatter plots</h3>
+<section id="urchin-vs-giant-kelp-biomass-scatter-plot" class="level3">
+<h3 class="anchored" data-anchor-id="urchin-vs-giant-kelp-biomass-scatter-plot">Urchin vs giant kelp biomass scatter plot</h3>
 <p>I plotted the red and purple urchin mean dry biomass (g/m<sup>2</sup>) values on the y-axis, and the giant kelp mean dry biomass (g/m<sup>2</sup>) values on the x-axis. In Affinity I removed the background lines, edited the font, and placed the giant kelp icon near the figure to highlight the species that urchin mean dry biomass is being compared to.</p>
 <p><img src="kelp_urchin_scatter_plot.jpeg" style="width: 80%; height: auto;"></p>
 </section>
 <section id="urchin-vs-california-sheephead-biomass-scatter-plot" class="level3">
 <h3 class="anchored" data-anchor-id="urchin-vs-california-sheephead-biomass-scatter-plot">Urchin vs California sheephead biomass scatter plot</h3>
-<p>I plotted the red and purple urchin mean dry biomass (g/m<sup>2</sup>) values on the y-axis and the California sheephead mean dry biomass (g/m<sup>2</sup>) values on the x-axis. In Affinity I removed the background lines, edited the font, and added the California sheephead icon to make the species mean dry biomass (g/m<sup>2</sup>) that urchins are being comapred to clear.</p>
+<p>I plotted the red and purple urchin mean dry biomass (g/m<sup>2</sup>) values on the y-axis and the California sheephead mean dry biomass (g/m<sup>2</sup>) values on the x-axis. In Affinity I removed the background lines, edited the font, and added the California sheephead icon to make which species’ mean dry biomass (g/m<sup>2</sup>) the urchins are being compared to clear.</p>
 <p><img src="sheephead_urchin_scatter_plot.jpeg" style="width: 80%; height: auto;"></p>
 </section>
 </section>
 <section id="additional-design-choices" class="level2">
 <h2 class="anchored" data-anchor-id="additional-design-choices">Additional design choices</h2>
-<p><strong>Colors:</strong> I matched colors to species names to make the visualizations clear: blue for California sheephead, green for giant kelp, purple for purple urchins, and red for red urchins.</p>
+<p><strong>Colors:</strong> I matched colors to species to make the visualizations clear: blue for California sheephead, green for giant kelp, purple for purple urchins, and red for red urchins.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -285,13 +285,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><strong>Map:</strong> I included a map from where the sites studied were located in the Santa Barbara Channel (Reed &amp; Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector.</p>
-<p><strong>Icons and illustration:</strong> I created an icon for each species and the kelp border for the top of the infographic in Procreate. The icons were created to compliment the figures, and the kelp border was created to frame the title.</p>
-<p><strong>Font:</strong> I utilized the font Hanken Grotesk for its clean minimal look.</p>
+<p><strong>Map:</strong> I included a map showing where the sites studied are located in the Santa Barbara Channel (Reed &amp; Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector.</p>
+<p><strong>Icons and illustrations:</strong> I created an icon for each species and the kelp border for the top of the infographic in Procreate. The icons were created to complement the figures, and the kelp border was created to frame the title.</p>
+<p><strong>Font:</strong> I used the font Hanken Grotesk for its clean minimal look.</p>
 </section>
 <section id="the-code" class="level2">
 <h2 class="anchored" data-anchor-id="the-code">The code</h2>
-<p>The code can also be viewed in my <a href="https://github.com/ENVS-193DD/199RA_Fall-2026/blob/main/code/info_code/infographic_exploration.qmd">GitHub respository</a>.</p>
+<p>The code can also be viewed in my <a href="https://github.com/ENVS-193DD/199RA_Fall-2026/blob/main/code/info_code/infographic_exploration.qmd">GitHub repository</a>.</p>
 <section id="set-up" class="level4">
 <h4 class="anchored" data-anchor-id="set-up">Set-up</h4>
 <div class="cell">
@@ -400,7 +400,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(common_name <span class="sc">==</span> <span class="st">"California Sheephead"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="co"># grouping data by year </span></span>
 <span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span>  </span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  <span class="co"># taking the average mean per year (combing sites)</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  <span class="co"># taking the average mean per year (combining sites)</span></span>
 <span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_mean =</span> <span class="fu">mean</span>(mean_dry_gm2)) <span class="sc">|&gt;</span> </span>
 <span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  <span class="co"># arranging data in ascending order</span></span>
 <span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(avg_mean)</span>
@@ -414,7 +414,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>       <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> year,</span>
 <span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>                     <span class="at">y =</span> mean_dry_gm2,</span>
 <span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>                     <span class="at">color =</span> common_name)) <span class="sc">+</span> </span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  <span class="co"># second layer: geom_point</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  <span class="co"># first layer: geom_line</span></span>
 <span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">group =</span> site),</span>
 <span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>            <span class="at">linewidth =</span> <span class="fl">0.5</span>,</span>
 <span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>            <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
@@ -426,7 +426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">"5 years"</span>, </span>
 <span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>               <span class="at">date_labels =</span> <span class="st">"%Y"</span>) <span class="sc">+</span> </span>
 <span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>common_name,</span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>             <span class="at">scale =</span> <span class="st">"free_y"</span>,</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>             <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
 <span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>             <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
 <span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>  <span class="co"># customizing colors</span></span>
 <span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
@@ -452,7 +452,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>View code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~Clean data~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># creating new object to look compare sheephead and urchin biomass</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># creating new object to compare sheephead and urchin biomass</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>sheephead_and_urchin <span class="ot">&lt;-</span> biomass <span class="sc">|&gt;</span> </span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># clean names</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span>  </span>
@@ -469,7 +469,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">year =</span> <span class="fu">floor_date</span>(date, <span class="at">unit =</span> <span class="st">"year"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># dropping missing dry_gm2 values</span></span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(dry_gm2) <span class="sc">|&gt;</span> </span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># grouping by year and common_name</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># grouping by year, common_name, and site</span></span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year,</span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>           common_name,</span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>           site) <span class="sc">|&gt;</span> </span>
@@ -548,7 +548,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_dry_gm2 =</span> <span class="fu">mean</span>(dry_gm2)) <span class="sc">|&gt;</span> </span>
 <span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="co"># ungrouping</span></span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># using pivot_wider to look at CA sheephead and urchin as columns with values from mean_dry_gm2</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># using pivot_wider to look at giant kelp and urchin as columns with values from mean_dry_gm2</span></span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> common_name,</span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> mean_dry_gm2) <span class="sc">|&gt;</span> </span>
@@ -572,17 +572,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>                 <span class="at">color =</span> <span class="st">"Red Urchin"</span>),</span>
 <span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>             <span class="at">alpha =</span> <span class="fl">0.5</span>,</span>
 <span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>             <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span> </span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># using labs to label axes</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># adding custom colors</span></span>
 <span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
 <span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Purple Urchin"</span> <span class="ot">=</span> <span class="st">"purple"</span>,</span>
 <span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Red Urchin"</span> <span class="ot">=</span> <span class="st">"firebrick"</span>)) <span class="sc">+</span> </span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Giant kelp mean dry biomass (g/m^2)"</span>,</span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Urchin mean dry biomass (g/m^2)"</span>) <span class="sc">+</span></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>  <span class="co"># custom theme</span></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>  <span class="co"># removing legend </span></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>  <span class="co"># using labs to label axes</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Giant kelp mean dry biomass (g/m^2)"</span>,</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Urchin mean dry biomass (g/m^2)"</span>) <span class="sc">+</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>  <span class="co"># custom theme</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>  <span class="co"># removing legend </span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -590,15 +591,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-citation" class="level2">
 <h2 class="anchored" data-anchor-id="data-citation">Data citation</h2>
 <div style="padding-left: 2em; text-indent: -2em;">
-<p>Reed, D., &amp; Miller, R. (2026). <em>SBC LTER: Reef: Annual time series of biomass for kelp forest species, ongoing since 2000</em> (Version 21) [Data set]. Environmental Data Initiative. https://doi.org/10.6073/pasta/044de07ce751067a6b3fcd32b3d10b3e.</p>
+<p>Reed, D., &amp; Miller, R. (2026). <em>SBC LTER: Reef: Annual time series of biomass for kelp forest species, ongoing since 2000</em> (Version 21) [Data set]. Environmental Data Initiative. https://doi.org/10.6073/pasta/044de07ce751067a6b3fcd32b3d10b3e</p>
 </div>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div style="padding-left: 2em; text-indent: -2em;">
 <p>Carr, M. H., &amp; Reed, D. C. (2016). Shallow rocky reefs and kelp forests. In H. Mooney &amp; E. Zavaleta (Eds.), <em>Ecosystems of California</em> (pp.&nbsp;311–336). University of California Press.</p>
-<p>Hamilton, S. L., &amp; Caselle, J. E. (2015). Exploitation and recovery of a sea urchin predator has implications for the resilience of southern California kelp forests. <em>Proceedings of the Royal Society B: Biological Sciences, 282</em>(1799), 20141817–20141817. https://doi.org/10.1098/rspb.2014.1817</p>
-<p>Tegner, M. J., &amp; Dayton, P. K. (1981). Population Structure, Recruitment and Mortality of Two Sea Urchins (Strongylocentrotus franciscanus and S. purpuratus) in a Kelp Forest. <em>Marine Ecology Progress Series</em>, 5(3), 255–268. http://www.jstor.org/stable/24813148</p>
+<p>Hamilton, S. L., &amp; Caselle, J. E. (2015). Exploitation and recovery of a sea urchin predator has implications for the resilience of southern California kelp forests. <em>Proceedings of the Royal Society B: Biological Sciences, 282</em>(1799), 20141817 https://doi.org/10.1098/rspb.2014.1817</p>
+<p>Tegner, M. J., &amp; Dayton, P. K. (2000). Ecosystem effects of fishing in kelp forest communities. <em>ICES Journal of Marine Science, 57</em>(3), 579-589.</p>
 </div>
 
 
