@@ -13,7 +13,7 @@ In this infographic, I wanted to explore this relationship between California sh
 
 ## The Data
 
-The data comes from the [Santa Barbara Coastal Long Term Ecological Reserach](https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50) site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been collected since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel. 
+The data comes from the [Santa Barbara Coastal Long Term Ecological Research](https://sbclter.msi.ucsb.edu/data/catalog/package/?package=knb-lter-sbc.50) site (SBC LTER), specifically from a dataset exploring the biomass of various species in giant kelp forests. This dataset has been collected since 2000 and takes measurements from 11 different sites in the Santa Barbara Channel (Reed & Miller, 2026). 
 
 ## The Infographic 
 
@@ -21,11 +21,11 @@ The data comes from the [Santa Barbara Coastal Long Term Ecological Reserach](ht
 
 ## Visualizations
 
-I created the base of these figures in RStudio with {ggplot2}. Each figure examines the mean dry biomass (g/m^2^) grouped by species, site, and year, so there is one value per site per species per year. I calculated this using the summarize() function, then double-checked the calculations by hand. 
+I created the base of these figures in RStudio with {ggplot2}. Each figure examines the mean dry biomass (g/m^2^) grouped by species, site, and year, so there is one value per site per species per year. I calculated this using the `summarize()` function, then double-checked the calculations by hand. 
 
 ### Time series of mean dry biomass (g/m^2^)
 
-In the time series, I chose to plot the mean dry biomass (g/m^2^) for each site as thin lines to show the variations across different locations. I then used stat_summary() to display the mean dry biomass (g/m^2^) of all sites to make the overall trend for each species clear. In Affinity I removed the background lines from the figure, changed the font, and added icons of each species that I created in Procreate next to each corresponding plot. 
+In the time series, I chose to plot the mean dry biomass (g/m^2^) for each site as thin lines to show the variations across different locations. I then used `stat_summary()` to display the mean dry biomass (g/m^2^) of all sites to make the overall trend for each species clear. In Affinity I removed the background lines from the figure, changed the font, and added icons of each species that I created in Procreate next to each corresponding plot. 
 
 <img src="timeseries.jpeg" style="width: 80%; height: auto;">
 
@@ -52,7 +52,7 @@ I plotted the red and purple urchin mean dry biomass (g/m^2^) values on the y-ax
 | Purple urchin | `purple` | `#A020F0` |
 | Red urchin | `firebrick` | `#B22222` |
 
-**Map:** I included a map showing where the sites studied are located in the Santa Barbara Channel (Reed & Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector. 
+**Map:** I included a map showing where study sites are located in the Santa Barbara Channel (Reed & Miller, 2026). I did this by taking a screenshot of the map then using Image Trace in Affinity to turn it into an editable vector. 
 
 **Icons and illustrations:** I created an icon for each species and the kelp border for the top of the infographic in Procreate. The icons were created to complement the figures, and the kelp border was created to frame the title. 
 
